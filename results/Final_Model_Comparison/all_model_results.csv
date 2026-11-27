@@ -1,0 +1,5 @@
+Model,Source,training_accuracy,validation_accuracy,test_accuracy,test_loss,classification_accuracy,training_epochs,train_samples,validation_samples,test_samples,balanced_accuracy,macro_f1,eegnet_training_time,shallowconvnet_training_time,total_training_time,inference_time,best_validation_accuracy,best_validation_loss
+CSP_LDA,CSP_LDA\EXP1_1_40Hz_0_4s\metrics.json,0.2612005856515373,0.25833333333333336,0.2518032786885246,,,,,,,,,,,,,,
+EEGNet,EEGNet\EXP1_1_40Hz_0_4s\model_metrics.csv,,,0.4681967198848724,1.2304983139038086,0.4681967213114754,43.0,6830.0,1440.0,1525.0,,,,,,,,
+EEGNet_ShallowConvNet,EEGNet_ShallowConvNet\final_results.json,,0.5125,0.48262295081967216,,,,,,,0.4829131505495718,0.4802601724675424,19607.972526550293,2540.6000895500183,22148.57261610031,2.8098809719085693,,
+MultiBand_EEGNet,MultiBand_EEGNet\final_results.json,,0.39791666666666664,0.3639344262295082,,,,,,,,,,,,,0.2569444477558136,1.3862948417663574

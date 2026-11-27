@@ -1,0 +1,35 @@
+NEURODECODE-BCI SPLIT VERIFICATION
+=======================================================
+Total subjects: 109
+Total epochs: 9795
+
+TRAIN
+Subjects: 76
+Epochs: 6830
+left_hand: 1726
+right_hand: 1689
+both_hands: 1708
+both_feet: 1707
+
+VALIDATION
+Subjects: 16
+Epochs: 1440
+left_hand: 359
+right_hand: 361
+both_hands: 361
+both_feet: 359
+
+TEST
+Subjects: 17
+Epochs: 1525
+left_hand: 385
+right_hand: 378
+both_hands: 383
+both_feet: 379
+
+SUBJECT OVERLAP
+Train-validation: 0
+Train-test: 0
+Validation-test: 0
+
+VERIFICATION COMPLETED

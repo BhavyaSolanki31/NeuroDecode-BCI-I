@@ -1,0 +1,17 @@
+{
+    "model": "ShallowConvNet_V2B",
+    "evaluation": "validation",
+    "accuracy": 0.5680555555555555,
+    "balanced_accuracy": 0.5682104028580467,
+    "macro_f1": 0.5630594110142624,
+    "training_participants": 76,
+    "validation_participants": 16,
+    "test_participants_evaluated": 0,
+    "seed": 42,
+    "epochs_requested": 120,
+    "epochs_completed": 40,
+    "best_epoch": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0005,
+    "early_stopping_patience": 30
+}

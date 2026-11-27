@@ -51,3 +51,36 @@ processed_data/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Exclude unwanted experimental model results
+results/ShallowConvNet_V2A/
+results/ShallowConvNet_V2C/
+results/ShallowConvNet_V2B_Plus_4_40Hz/
+results/ShallowConvNet_V5/
+results/ShallowConvNet_V5_Evaluation/
+results/ShallowConvNet_V7_4_40Hz/
+
+# Exclude unwanted experimental model scripts
+src/24_train_shallowconvnet_v2c.py
+src/27_train_shallowconvnet_v5.py
+src/28_recover_v5_model.py
+src/29_evaluate_v5_validation.py
+src/30_train_cnn_bilstm_attention_v6.py
+src/31_train_shallowconvnet_v7.py
+src/32_train_shallowconvnet_v2b_plus.py
+
+# Exclude unwanted architecture notes
+V7_Model_Section.txt
+v7_architecture.txt
+
+# Exclude model checkpoint and prediction files
+*.keras
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.ckpt
+*.pth
+*.pt
+*.joblib
+*.pkl
+

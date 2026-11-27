@@ -1,0 +1,18 @@
+{
+    "model": "ShallowConvNet_V3",
+    "evaluation": "validation",
+    "accuracy": 0.5590277777777778,
+    "balanced_accuracy": 0.5589722914528662,
+    "macro_f1": 0.5582888814951025,
+    "validation_samples": 1440,
+    "validation_participants": 16,
+    "test_participants_evaluated": 0,
+    "seed": 42,
+    "epochs_requested": 120,
+    "batch_size": 32,
+    "initial_learning_rate": 0.0005,
+    "epochs_completed": 28,
+    "best_val_loss_epoch": 8,
+    "best_val_accuracy_epoch": 12,
+    "checkpoint_selection_metric": "val_loss"
+}

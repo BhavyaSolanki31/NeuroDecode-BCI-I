@@ -1,0 +1,11 @@
+EEG TRAINING FILE SELECTION AUDIT
+=======================================================
+Total NPZ files: 218
+Original files: 109
+Preprocessed files: 109
+Matching pairs: 109
+Original-only: 0
+Preprocessed-only: 0
+
+Both versions must not be loaded together.
+This audit checks file selection only; it does not establish which version is scientifically preferable.

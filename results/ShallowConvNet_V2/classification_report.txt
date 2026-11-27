@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+   left_hand       0.52      0.70      0.59       359
+  right_hand       0.57      0.50      0.54       361
+  both_hands       0.47      0.40      0.43       361
+   both_feet       0.47      0.43      0.45       359
+
+    accuracy                           0.51      1440
+   macro avg       0.51      0.51      0.50      1440
+weighted avg       0.51      0.51      0.50      1440

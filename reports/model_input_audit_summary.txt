@@ -1,0 +1,46 @@
+NEURODECODE-BCI MODEL INPUT AUDIT
+============================================================
+Data directory: D:\NeuroDecode-BCI-I\data\processed\subjects
+Split manifest: D:\NeuroDecode-BCI-I\reports\subject_splits.csv
+
+Files discovered: 218
+Passed: 218
+Warnings: 0
+Failed: 0
+
+Manifest subjects: 109
+Processed subjects: 109
+Missing subjects: 0
+Unexpected subjects: 0
+
+Missing IDs: []
+Unexpected IDs: []
+
+Channel orders found: 1
+Numeric labels found: False
+Label map configured: False
+Split overlap found: False
+
+CLASS DISTRIBUTION
+
+TRAIN
+both_feet: 3414
+both_hands: 3416
+left_hand: 3452
+right_hand: 3378
+
+VALIDATION
+both_feet: 718
+both_hands: 722
+left_hand: 718
+right_hand: 722
+
+TEST
+both_feet: 758
+both_hands: 766
+left_hand: 770
+right_hand: 756
+
+AUDIT FILES
+D:\NeuroDecode-BCI-I\reports\model_input_audit.csv
+D:\NeuroDecode-BCI-I\reports\model_input_audit_summary.txt
