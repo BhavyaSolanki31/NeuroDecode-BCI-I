@@ -1,0 +1,2 @@
+evaluation_split,evaluation_protocol,test_samples,accuracy,balanced_accuracy,macro_f1
+test,subject-wise,1525,0.4459016393442623,0.4463146664640565,0.44650929002182577

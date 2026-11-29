@@ -1,0 +1,42 @@
+{
+    "evaluation_type": "combined_held_out_test_subjects",
+    "number_of_subjects": 17,
+    "total_test_samples": 1525,
+    "accuracy_percent": 44.59,
+    "balanced_accuracy_percent": 44.63,
+    "macro_precision_percent": 46.29,
+    "macro_recall_percent": 44.63,
+    "macro_f1_percent": 44.65,
+    "class_names": [
+        "left_hand",
+        "right_hand",
+        "both_hands",
+        "both_feet"
+    ],
+    "confusion_matrix": [
+        [
+            163,
+            61,
+            73,
+            88
+        ],
+        [
+            26,
+            205,
+            65,
+            82
+        ],
+        [
+            29,
+            122,
+            133,
+            99
+        ],
+        [
+            40,
+            95,
+            65,
+            179
+        ]
+    ]
+}

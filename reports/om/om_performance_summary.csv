@@ -1,0 +1,5 @@
+Metric,Value
+Test Accuracy (%),44.59016393442623
+Balanced Accuracy (%),44.63146664640565
+Macro F1 (%),44.65092900218258
+Test Samples,1525.0

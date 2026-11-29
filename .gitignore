@@ -84,3 +84,10 @@ v7_architecture.txt
 *.joblib
 *.pkl
 
+
+# Om implementation: exclude local data and cache
+/venv/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+/data/

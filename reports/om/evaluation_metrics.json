@@ -1,0 +1,10 @@
+{
+    "evaluation_file": "data/processed/subjects_4_40Hz/S098.npz",
+    "evaluation_samples": 90,
+    "accuracy": 0.37777777777777777,
+    "balanced_accuracy": 0.37915255034820255,
+    "macro_precision": 0.45851851851851855,
+    "macro_recall": 0.3791525503482025,
+    "macro_f1": 0.34648639606279186,
+    "average_confidence": 0.4532619572348065
+}

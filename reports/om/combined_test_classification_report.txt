@@ -1,0 +1,57 @@
+COMBINED HELD-OUT TEST RESULTS
+
+{
+    "evaluation_type": "combined_held_out_test_subjects",
+    "number_of_subjects": 17,
+    "total_test_samples": 1525,
+    "accuracy_percent": 44.59,
+    "balanced_accuracy_percent": 44.63,
+    "macro_precision_percent": 46.29,
+    "macro_recall_percent": 44.63,
+    "macro_f1_percent": 44.65,
+    "class_names": [
+        "left_hand",
+        "right_hand",
+        "both_hands",
+        "both_feet"
+    ],
+    "confusion_matrix": [
+        [
+            163,
+            61,
+            73,
+            88
+        ],
+        [
+            26,
+            205,
+            65,
+            82
+        ],
+        [
+            29,
+            122,
+            133,
+            99
+        ],
+        [
+            40,
+            95,
+            65,
+            179
+        ]
+    ]
+}
+
+CLASSIFICATION REPORT
+
+              precision    recall  f1-score   support
+
+   left_hand       0.63      0.42      0.51       385
+  right_hand       0.42      0.54      0.48       378
+  both_hands       0.40      0.35      0.37       383
+   both_feet       0.40      0.47      0.43       379
+
+    accuracy                           0.45      1525
+   macro avg       0.46      0.45      0.45      1525
+weighted avg       0.46      0.45      0.45      1525
