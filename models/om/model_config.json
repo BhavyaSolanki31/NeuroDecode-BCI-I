@@ -1,0 +1,23 @@
+{
+    "model": "ShallowConvNet_V2B",
+    "seed": 42,
+    "epochs_requested": 120,
+    "epochs_completed": 33,
+    "batch_size": 32,
+    "learning_rate": 0.0005,
+    "classes": [
+        "left_hand",
+        "right_hand",
+        "both_hands",
+        "both_feet"
+    ],
+    "training_samples": 6830,
+    "validation_samples": 1440,
+    "test_samples": 1525,
+    "test_accuracy": 0.4485245943069458,
+    "test_loss": 1.3100587129592896,
+    "balanced_accuracy": 0.44825858595070556,
+    "macro_f1": 0.4495051883915426,
+    "best_validation_accuracy": 0.5013889074325562,
+    "best_validation_loss": 1.2710157632827759
+}

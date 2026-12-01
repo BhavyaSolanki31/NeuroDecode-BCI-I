@@ -1,0 +1,73 @@
+{
+    "model": "ShallowConvNet_V2B_Om",
+    "checkpoint": "/Users/omrathore/Desktop/Final year/NeuroDecode-BCI-I/models/om/om_shallowconvnet_best.keras",
+    "test_samples": 1525,
+    "test_accuracy": 0.4459016393442623,
+    "balanced_accuracy": 0.4463146664640565,
+    "macro_f1": 0.44650929002182577,
+    "classification_report": {
+        "left_hand": {
+            "precision": 0.6317829457364341,
+            "recall": 0.42337662337662335,
+            "f1-score": 0.5069984447900466,
+            "support": 385.0
+        },
+        "right_hand": {
+            "precision": 0.4244306418219462,
+            "recall": 0.5423280423280423,
+            "f1-score": 0.47619047619047616,
+            "support": 378.0
+        },
+        "both_hands": {
+            "precision": 0.3958333333333333,
+            "recall": 0.3472584856396867,
+            "f1-score": 0.36995827538247567,
+            "support": 383.0
+        },
+        "both_feet": {
+            "precision": 0.39955357142857145,
+            "recall": 0.47229551451187335,
+            "f1-score": 0.4328899637243047,
+            "support": 379.0
+        },
+        "accuracy": 0.4459016393442623,
+        "macro avg": {
+            "precision": 0.4629001230800712,
+            "recall": 0.4463146664640565,
+            "f1-score": 0.44650929002182577,
+            "support": 1525.0
+        },
+        "weighted avg": {
+            "precision": 0.46341389308545444,
+            "recall": 0.4459016393442623,
+            "f1-score": 0.44652702751945417,
+            "support": 1525.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            163,
+            61,
+            73,
+            88
+        ],
+        [
+            26,
+            205,
+            65,
+            82
+        ],
+        [
+            29,
+            122,
+            133,
+            99
+        ],
+        [
+            40,
+            95,
+            65,
+            179
+        ]
+    ]
+}
