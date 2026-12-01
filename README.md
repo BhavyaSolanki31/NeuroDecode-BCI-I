@@ -1,62 +1,50 @@
-# NeuroDecode BCI – EEG-Based Motor Imagery Classification
+# NeuroDecode-BCI-I
+### EEG-Based Brain-Computer Interface for Motor Imagery Classification
 
-## 1. Project Overview
+## Overview
 
-NeuroDecode BCI is an EEG-based Brain-Computer Interface project designed to classify motor imagery activities using machine learning and deep learning techniques.
+NeuroDecode-BCI-I is an EEG-based Brain-Computer Interface (BCI) project that uses signal processing, machine learning and deep learning to classify motor imagery activities.
 
-The project is based on EEG signals and focuses on recognizing four motor imagery classes:
+The system focuses on recognizing four motor imagery classes from EEG signals:
 
 - Left Hand
 - Right Hand
 - Both Hands
 - Both Feet
 
-The work is divided into two major parts: research and EEG data preparation, followed by model implementation and inference.
+The project combines EEG dataset preparation, model experimentation, deep learning inference, backend API development and an interactive web-based dashboard.
 
-## 2. Team Contributions
+## Key Features
 
-### Part 1 – Nandini: Research, Dataset Preparation and Experiments
+- EEG data inspection and preprocessing.
+- Comparison of multiple machine learning and deep learning architectures.
+- ShallowConvNet V2B model implementation.
+- EEG classification and inference pipeline.
+- FastAPI backend for model information and training results.
+- React-based frontend dashboard.
+- Training and validation performance visualizations.
+- Methodology and project information pages.
 
-Responsibilities:
+## Project Architecture
 
-- Studying the EEG dataset and understanding its structure.
-- Inspecting and auditing EEG recordings.
-- Preparing EEG signals for model training.
-- Applying filtering and preprocessing techniques.
-- Creating subject-wise training, validation and testing splits.
-- Comparing different preprocessing approaches.
-- Implementing and evaluating baseline and deep learning models.
-- Recording experimental results and identifying suitable model configurations.
+The project is organized into three main components:
 
-#### Dataset and Preprocessing
+### 1. EEG Research and Data Preparation
 
-The project uses the BCI Competition IV 2a EEG dataset.
+This component focuses on understanding and preparing the EEG dataset for model development.
 
-The preprocessing pipeline includes:
+**Dataset:** BCI Competition IV 2a
+
+Preprocessing operations include:
 
 - EEG signal loading and inspection.
-- Filtering EEG signals in the 1–40 Hz frequency range.
-- Resampling signals to 128 Hz.
-- Extracting four-second EEG trials.
-- Preparing 64-channel input data.
-- Organizing the processed dataset for model development.
+- Band-pass filtering in the 1–40 Hz frequency range.
+- Resampling to 128 Hz.
+- Extraction of four-second EEG trials.
+- Preparation of model input data.
+- Dataset splitting and preprocessing experiments.
 
-#### Dataset Splitting
-
-A subject-wise split is used to separate participants into training, validation and testing groups.
-
-| Dataset | Subjects |
-|---|---:|
-| Training | 76 |
-| Validation | 16 |
-| Testing | 17 |
-| Total | 109 |
-
-The test participants are kept separate from model training and validation.
-
-#### Experimental Models
-
-The research and experimentation phase includes:
+Experimental models include:
 
 - CSP + LDA
 - SVM
@@ -66,29 +54,20 @@ The research and experimentation phase includes:
 - ShallowConvNet
 - CNN-GRU
 
-The experiments compare model performance under different preprocessing and training configurations.
+### 2. Machine Learning Implementation
 
-### Part 2 – Om: Machine Learning Implementation
+The selected implementation uses ShallowConvNet V2B.
 
-Responsibilities:
+**Model configuration**
 
-- Organizing the model implementation into reusable Python modules.
-- Implementing the selected ShallowConvNet V2B architecture.
-- Loading the prepared EEG dataset.
-- Applying saved normalization parameters.
-- Creating model evaluation and inference functions.
-- Saving model artifacts and configuration files.
-- Developing a Streamlit interface for EEG prediction.
-- Writing tests for inference and input validation.
+| Parameter | Value |
+|---|---|
+| Architecture | ShallowConvNet V2B |
+| Input shape | 64 × 513 |
+| Output classes | 4 |
+| Framework | TensorFlow / Keras |
 
-#### Selected Model
-
-- Model: ShallowConvNet V2B
-- Input shape: 64 channels × 513 samples
-- Output classes: 4
-- Framework: TensorFlow / Keras
-
-#### Class Mapping
+**Class mapping**
 
 | Index | Class |
 |---|---|
@@ -97,33 +76,81 @@ Responsibilities:
 | 2 | both_hands |
 | 3 | both_feet |
 
-## 3. Project Structure
+The implementation includes data loading, preprocessing, normalization, model evaluation, inference and result visualization.
+
+### 3. Backend and Frontend Integration
+
+**Backend — FastAPI**
+
+The backend provides API endpoints for:
+
+- Application health information.
+- Model information.
+- Evaluation results.
+- Training history.
+
+**Frontend — React + Vite**
+
+The frontend provides five main sections:
+
+- Overview
+- Training Results
+- Methodology
+- Prediction Demo
+- About Project
+
+The dashboard presents model information, performance visualizations, the EEG classification workflow and project details.
+
+The Prediction Demo is currently an interface placeholder; live prediction integration is not yet represented as a completed feature.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, JavaScript |
+| EEG Processing | MNE, NumPy, SciPy |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Backend | FastAPI, Uvicorn |
+| Frontend | React, Vite |
+| Visualization | Matplotlib, Recharts |
+| Testing | Pytest |
+| Development | VS Code, Git, GitHub |
+
+## Repository Structure
 
 ```text
 NeuroDecode-BCI-I/
 │
-├── data/
+├── backend/
+│   └── app/
+│       ├── api/
+│       ├── core/
+│       ├── schemas/
+│       ├── services/
+│       └── main.py
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── models/
 │   └── om/
-├── reports/
-│   └── om/
+│       ├── model_config.json
+│       └── normalization_stats.json
+│
 ├── results/
 │   └── om/
 │
 ├── src/
-│   ├── om_implementation/
-│   │   ├── app.py
-│   │   ├── classwise_analysis.py
-│   │   ├── config.py
-│   │   ├── data_loader.py
-│   │   ├── evaluate.py
-│   │   ├── inference.py
-│   │   ├── model.py
-│   │   ├── preprocessing.py
-│   │   ├── train.py
-│   │   └── visualize_results.py
-│   │
-│   └── [numbered research and preprocessing scripts]
+│   └── om_implementation/
 │
 ├── tests/
 │   └── test_inference.py
@@ -133,47 +160,80 @@ NeuroDecode-BCI-I/
 └── LICENSE
 ```
 
-## 4. Environment Setup
+*Note: Dataset files, model checkpoints and generated reports may be excluded from the Git repository.*
 
-Create and activate a Python virtual environment:
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10
+- Node.js and npm
+- Git
+
+### 1. Clone the repository
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+git clone https://github.com/BhavyaSolanki31/NeuroDecode-BCI-I.git
+cd NeuroDecode-BCI-I
 ```
 
-Install project dependencies:
+### 2. Set up the Python environment
+
+```bash
+python -m venv venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 5. Running the Streamlit Application
+### 3. Start the FastAPI backend
 
-From the project root directory:
-
-```bash
-PYTHONPATH=src streamlit run src/om_implementation/app.py
-```
-
-The application accepts preprocessed EEG data in `.npy` and `.npz` formats.
-
-Expected input shapes:
-
-- Single trial: `(64, 513)`
-- Multiple trials: `(N, 64, 513)`
-
-The application displays predicted classes, confidence scores and class probabilities.
-
-## 6. Running Inference Tests
-
-Execute:
+From the project root:
 
 ```bash
-PYTHONPATH=src python -m pytest tests/test_inference.py -v
+python -m uvicorn backend.app.main:app --reload
 ```
 
-The current inference test suite contains six tests covering:
+Backend:
+
+`http://127.0.0.1:8000`
+
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 4. Start the React frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+
+`http://localhost:5173`
+
+## Testing
+
+Run the inference test suite from the project root:
+
+```bash
+python -m pytest tests/test_inference.py -v
+```
+
+The existing inference test suite covers:
 
 1. Valid single-trial input.
 2. Valid batch input.
@@ -182,45 +242,71 @@ The current inference test suite contains six tests covering:
 5. Empty input validation.
 6. Prediction output format.
 
-**Latest test result: 6 passed.**
+Previously recorded test result: **6 passed**. Re-run the tests to verify the current environment.
 
-## 7. Model Artifacts and Results
+## Model Artifacts and Results
 
-Model artifacts and related configuration files are stored in:
+Model configurations and normalization parameters are maintained under:
 
 ```text
 models/om/
 ```
 
-The folder contains:
-
-- `om_shallowconvnet_best.keras`
-- `om_final_model.keras`
-- `model_config.json`
-- `normalization_stats.json`
-
-Evaluation outputs and training history are maintained in:
+Training and evaluation outputs are maintained under:
 
 ```text
 results/om/
 ```
 
-## 8. Integration Workflow
+These include training history, inference metrics, classification reports and prediction outputs.
 
-The project follows this workflow:
+Numerical performance results should be interpreted alongside their corresponding evaluation split and experiment configuration.
 
-1. EEG dataset research and preparation.
-2. Signal preprocessing and dataset splitting.
-3. Model development and experimentation.
-4. Model implementation and inference.
-5. Backend integration.
-6. Frontend integration.
-7. End-to-end system testing.
+## Development Workflow
 
-## 9. Conclusion
+1. EEG dataset research and inspection.
+2. Signal preprocessing and dataset preparation.
+3. Model experimentation and comparison.
+4. Selected model implementation.
+5. Backend API development.
+6. Frontend dashboard development.
+7. Backend and frontend integration.
+8. Testing and evaluation.
 
-NeuroDecode BCI combines EEG signal processing, machine learning and deep learning for motor imagery classification.
+## Future Scope
 
-The research phase prepares and evaluates EEG data, while the implementation phase provides reusable model inference, evaluation utilities and an interactive application.
+- Integrate live EEG prediction with the frontend.
+- Add real-time EEG signal visualization.
+- Improve model generalization across participants.
+- Expand model comparison and evaluation.
+- Explore real-time Brain-Computer Interface applications.
 
-The modular structure supports further development and integration with the backend and frontend components.
+## Team Contributions
+
+The project is developed collaboratively, with responsibilities divided across research, machine learning implementation, backend development and frontend integration.
+
+**Research and Dataset Preparation — Nandini**
+- EEG dataset research and inspection.
+- Signal preprocessing and dataset preparation.
+- Model experimentation and evaluation.
+
+**Machine Learning Implementation — Om**
+- ShallowConvNet V2B implementation.
+- Model training, evaluation and inference.
+- Model configuration and artifact management.
+
+**Backend Development — Pernay**
+- FastAPI backend development.
+- API integration and application services.
+
+**Frontend Development and Integration — Bhavya**
+- React-based dashboard development.
+- Training results and methodology visualization.
+- Frontend and backend integration.
+- Application interface design and testing.
+
+## Conclusion
+
+NeuroDecode-BCI-I brings together EEG signal processing, deep learning and web application development to build a modular motor imagery classification system.
+
+The project establishes a foundation for further development of accessible, interactive and intelligent Brain-Computer Interface applications.

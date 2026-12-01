@@ -1,10 +1,15 @@
 
+import csv
 import json
 from pathlib import Path
 
 from backend.app.core.config import PROJECT_ROOT
 
 RESULTS_FILE = PROJECT_ROOT / "results" / "om" / "inference_metrics.json"
+
+TRAINING_HISTORY_FILE = (
+    PROJECT_ROOT / "results" / "om" / "training_history.csv"
+)
 
 
 def load_evaluation_results():
@@ -72,4 +77,73 @@ def load_full_classification_report():
             "support": int(report[name]["support"]),
         }
         for name in class_names
+    }
+
+
+def load_training_history():
+    """Load training and validation metrics recorded at each epoch."""
+
+    if not TRAINING_HISTORY_FILE.exists():
+        raise FileNotFoundError(
+            f"Training history not found: {TRAINING_HISTORY_FILE}"
+        )
+
+    history = []
+
+    with open(
+        TRAINING_HISTORY_FILE,
+        "r",
+        newline="",
+        encoding="utf-8-sig",
+    ) as file:
+        reader = csv.DictReader(file)
+
+        required_columns = {
+            "epoch",
+            "accuracy",
+            "val_accuracy",
+            "loss",
+            "val_loss",
+        }
+
+        if not reader.fieldnames or not required_columns.issubset(
+            set(reader.fieldnames)
+        ):
+            raise ValueError(
+                "Training history CSV is missing required columns."
+            )
+
+        for row in reader:
+            history.append({
+                "epoch": int(row["epoch"]),
+                "training_accuracy": round(
+                    float(row["accuracy"]) * 100, 2
+                ),
+                "validation_accuracy": round(
+                    float(row["val_accuracy"]) * 100, 2
+                ),
+                "training_loss": round(float(row["loss"]), 4),
+                "validation_loss": round(float(row["val_loss"]), 4),
+            })
+
+    if not history:
+        raise ValueError("Training history CSV contains no records.")
+
+    best_training = max(
+        history, key=lambda item: item["training_accuracy"]
+    )
+    best_validation = max(
+        history, key=lambda item: item["validation_accuracy"]
+    )
+    latest = history[-1]
+
+    return {
+        "total_epochs": len(history),
+        "final_training_accuracy": latest["training_accuracy"],
+        "final_validation_accuracy": latest["validation_accuracy"],
+        "best_training_accuracy": best_training["training_accuracy"],
+        "best_training_epoch": best_training["epoch"],
+        "best_validation_accuracy": best_validation["validation_accuracy"],
+        "best_validation_epoch": best_validation["epoch"],
+        "history": history,
     }

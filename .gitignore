@@ -91,3 +91,16 @@ models/*
 models/om/*
 !models/om/model_config.json
 !models/om/normalization_stats.json
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+
+# Python generated files
+*.pyc
+__pycache__/
+.pytest_cache/
