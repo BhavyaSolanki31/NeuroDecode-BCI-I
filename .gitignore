@@ -9,6 +9,9 @@ venv/
 env/
 ENV/
 
+/.ipytest_cache/
+/.pytest_cache/
+
 # Jupyter
 .ipynb_checkpoints/
 
@@ -51,6 +54,7 @@ processed_data/
 .DS_Store
 Thumbs.db
 desktop.ini
+
 # Exclude unwanted experimental model results
 results/ShallowConvNet_V2A/
 results/ShallowConvNet_V2C/
@@ -72,22 +76,18 @@ src/32_train_shallowconvnet_v2b_plus.py
 V7_Model_Section.txt
 v7_architecture.txt
 
-# Exclude model checkpoint and prediction files
-*.keras
-*.h5
-*.hdf5
-*.npy
-*.npz
-*.ckpt
-*.pth
-*.pt
-*.joblib
-*.pkl
+# Generated project outputs
+reports/
 
+# Ignore results except approved OM inference metrics
+results/*
+!results/om/
+results/om/*
+!results/om/inference_metrics.json
 
-# Om implementation: exclude local data and cache
-/venv/
-/.pytest_cache/
-__pycache__/
-*.py[cod]
-/data/
+# Ignore models except approved configuration files
+models/*
+!models/om/
+models/om/*
+!models/om/model_config.json
+!models/om/normalization_stats.json
